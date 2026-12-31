@@ -1,0 +1,42 @@
+{
+  "id": "evidence-pack",
+  "description": "Extract ranked evidence and quantitative claims from supplied text.",
+  "method": "POST",
+  "url": "https://capi2-foundry.vandurmedries.workers.dev/v1/products/evidence-pack/run",
+  "protocol": "x402-v2",
+  "network": "eip155:8453",
+  "currency": "USDC",
+  "quotedAmount": "0.017",
+  "operatorBudgetRequired": true,
+  "request": {
+    "example": {
+      "text": "The API returned 502 for 12 requests on Monday.",
+      "keywords": [
+        "API",
+        "502"
+      ]
+    },
+    "schema": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100000,
+          "description": "Source text to examine"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "description": "Optional terms to prioritize"
+        }
+      }
+    }
+  }
+}

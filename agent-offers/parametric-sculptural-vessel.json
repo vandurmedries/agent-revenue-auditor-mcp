@@ -1,0 +1,48 @@
+{
+  "id": "parametric-sculptural-vessel",
+  "description": "Generate a bounded parametric sculptural vessel as a QA-verified STL bundle.",
+  "method": "POST",
+  "url": "https://capi2-foundry.vandurmedries.workers.dev/v1/products/parametric-sculptural-vessel/run",
+  "protocol": "x402-v2",
+  "network": "eip155:8453",
+  "currency": "USDC",
+  "quotedAmount": "4.9",
+  "operatorBudgetRequired": true,
+  "request": {
+    "example": {
+      "diameterMm": 56,
+      "heightMm": 95,
+      "twistTurns": 1.1,
+      "sway": 0.12
+    },
+    "schema": {
+      "type": "object",
+      "properties": {
+        "diameterMm": {
+          "type": "number",
+          "description": "Width in millimetres",
+          "minimum": 30,
+          "maximum": 120
+        },
+        "heightMm": {
+          "type": "number",
+          "description": "Height in millimetres",
+          "minimum": 50,
+          "maximum": 180
+        },
+        "twistTurns": {
+          "type": "number",
+          "description": "Twist turns",
+          "minimum": 0.5,
+          "maximum": 2.5
+        },
+        "sway": {
+          "type": "number",
+          "description": "Relative centre offset",
+          "minimum": 0,
+          "maximum": 0.25
+        }
+      }
+    }
+  }
+}

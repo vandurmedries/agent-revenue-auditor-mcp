@@ -1,0 +1,30 @@
+{
+  "id": "integrity-receipt",
+  "description": "Create a SHA-256 integrity receipt for supplied JSON data.",
+  "method": "POST",
+  "url": "https://capi2-foundry.vandurmedries.workers.dev/v1/products/integrity-receipt/run",
+  "protocol": "x402-v2",
+  "network": "eip155:8453",
+  "currency": "USDC",
+  "quotedAmount": "0.006",
+  "operatorBudgetRequired": true,
+  "request": {
+    "example": {
+      "data": {
+        "event": "delivered",
+        "id": "example-1"
+      }
+    },
+    "schema": {
+      "type": "object",
+      "required": [
+        "data"
+      ],
+      "properties": {
+        "data": {
+          "description": "JSON value to hash; at most 100000 serialized characters"
+        }
+      }
+    }
+  }
+}

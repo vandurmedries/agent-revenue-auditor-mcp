@@ -1,0 +1,37 @@
+{
+  "id": "lead-qualification",
+  "description": "Turn explicit firmographic and intent signals into an explainable sales action.",
+  "method": "POST",
+  "url": "https://capi2-foundry.vandurmedries.workers.dev/v1/products/lead-qualification/run",
+  "protocol": "x402-v2",
+  "network": "eip155:8453",
+  "currency": "USDC",
+  "quotedAmount": "0.007",
+  "operatorBudgetRequired": true,
+  "request": {
+    "example": {
+      "employees": 50,
+      "hasBudget": true,
+      "intentSignals": 2,
+      "urgencyDays": 14
+    },
+    "schema": {
+      "type": "object",
+      "properties": {
+        "employees": {
+          "type": "number",
+          "description": "Company headcount"
+        },
+        "hasBudget": {
+          "type": "boolean"
+        },
+        "intentSignals": {
+          "type": "number"
+        },
+        "urgencyDays": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

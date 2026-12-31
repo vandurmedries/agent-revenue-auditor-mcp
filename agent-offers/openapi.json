@@ -1,0 +1,558 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CAPI2 agent purchases",
+    "version": "1.0.0",
+    "description": "Prices are snapshots, never payment authority. An operator-approved x402 v2 client is required."
+  },
+  "servers": [
+    {
+      "url": "https://capi2-foundry.vandurmedries.workers.dev"
+    }
+  ],
+  "paths": {
+    "/v1/products/api-contract-audit/run": {
+      "post": {
+        "operationId": "api_contract_audit",
+        "summary": "API Contract Audit",
+        "description": "Audit and validate an OpenAPI 3 contract, score API integration readiness, and return prioritized verification fixes.",
+        "x-price-usdc": "0.013",
+        "x-network": "eip155:8453",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "openapi"
+                ],
+                "properties": {
+                  "openapi": {
+                    "type": "object",
+                    "description": "Parsed OpenAPI JSON object; no URL fetching"
+                  }
+                }
+              },
+              "example": {
+                "openapi": {
+                  "openapi": "3.1.0",
+                  "paths": {
+                    "/health": {
+                      "get": {
+                        "summary": "Health check",
+                        "operationId": "getHealth"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product response; check payment receipt and output before marking complete."
+          },
+          "402": {
+            "description": "Payment challenge only",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 challenge"
+              }
+            }
+          },
+          "default": {
+            "description": "Stop and inspect the error; do not automatically repay."
+          }
+        }
+      }
+    },
+    "/v1/products/evidence-pack/run": {
+      "post": {
+        "operationId": "evidence_pack",
+        "summary": "Evidence Pack",
+        "description": "Extract ranked evidence and quantitative claims from supplied text.",
+        "x-price-usdc": "0.017",
+        "x-network": "eip155:8453",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100000,
+                    "description": "Source text to examine"
+                  },
+                  "keywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 20,
+                    "description": "Optional terms to prioritize"
+                  }
+                }
+              },
+              "example": {
+                "text": "The API returned 502 for 12 requests on Monday.",
+                "keywords": [
+                  "API",
+                  "502"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product response; check payment receipt and output before marking complete."
+          },
+          "402": {
+            "description": "Payment challenge only",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 challenge"
+              }
+            }
+          },
+          "default": {
+            "description": "Stop and inspect the error; do not automatically repay."
+          }
+        }
+      }
+    },
+    "/v1/products/market-gap-brief/run": {
+      "post": {
+        "operationId": "market_gap_brief",
+        "summary": "x402 Market Gap Brief",
+        "description": "Return a current ranked brief of underserved x402 service categories from the Foundry's public market evidence.",
+        "x-price-usdc": "0.002",
+        "x-network": "eip155:8453",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {}
+              },
+              "example": {}
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product response; check payment receipt and output before marking complete."
+          },
+          "402": {
+            "description": "Payment challenge only",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 challenge"
+              }
+            }
+          },
+          "default": {
+            "description": "Stop and inspect the error; do not automatically repay."
+          }
+        }
+      }
+    },
+    "/v1/products/claim-verify/run": {
+      "post": {
+        "operationId": "claim_verify",
+        "summary": "Claim Verify",
+        "description": "Check a precise claim against up to three buyer-supplied public HTTPS sources and return matched evidence with coverage.",
+        "x-price-usdc": "0.01",
+        "x-network": "eip155:8453",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "claim",
+                  "source_urls"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "claim": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 1200,
+                    "description": "Precise statement to verify"
+                  },
+                  "source_urls": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "minItems": 1,
+                    "maxItems": 3,
+                    "description": "Public HTTPS evidence pages supplied by the buyer"
+                  }
+                }
+              },
+              "example": {
+                "claim": "Customer data is encrypted at rest.",
+                "source_urls": [
+                  "https://example.com/security"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product response; check payment receipt and output before marking complete."
+          },
+          "402": {
+            "description": "Payment challenge only",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 challenge"
+              }
+            }
+          },
+          "default": {
+            "description": "Stop and inspect the error; do not automatically repay."
+          }
+        }
+      }
+    },
+    "/v1/products/integrity-receipt/run": {
+      "post": {
+        "operationId": "integrity_receipt",
+        "summary": "Integrity Receipt",
+        "description": "Create a SHA-256 integrity receipt for supplied JSON data.",
+        "x-price-usdc": "0.006",
+        "x-network": "eip155:8453",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "description": "JSON value to hash; at most 100000 serialized characters"
+                  }
+                }
+              },
+              "example": {
+                "data": {
+                  "event": "delivered",
+                  "id": "example-1"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product response; check payment receipt and output before marking complete."
+          },
+          "402": {
+            "description": "Payment challenge only",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 challenge"
+              }
+            }
+          },
+          "default": {
+            "description": "Stop and inspect the error; do not automatically repay."
+          }
+        }
+      }
+    },
+    "/v1/products/lead-qualification/run": {
+      "post": {
+        "operationId": "lead_qualification",
+        "summary": "Lead Qualification",
+        "description": "Turn explicit firmographic and intent signals into an explainable sales action.",
+        "x-price-usdc": "0.007",
+        "x-network": "eip155:8453",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "employees": {
+                    "type": "number",
+                    "description": "Company headcount"
+                  },
+                  "hasBudget": {
+                    "type": "boolean"
+                  },
+                  "intentSignals": {
+                    "type": "number"
+                  },
+                  "urgencyDays": {
+                    "type": "number"
+                  }
+                }
+              },
+              "example": {
+                "employees": 50,
+                "hasBudget": true,
+                "intentSignals": 2,
+                "urgencyDays": 14
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product response; check payment receipt and output before marking complete."
+          },
+          "402": {
+            "description": "Payment challenge only",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 challenge"
+              }
+            }
+          },
+          "default": {
+            "description": "Stop and inspect the error; do not automatically repay."
+          }
+        }
+      }
+    },
+    "/v1/products/parametric-hirth-dial/run": {
+      "post": {
+        "operationId": "parametric_hirth_dial",
+        "summary": "Parametric Hirth Dial STL",
+        "description": "Generate a bounded, watertight Hirth indexing dial as a QA-verified STL bundle.",
+        "x-price-usdc": "3.9",
+        "x-network": "eip155:8453",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "diameterMm": {
+                    "type": "number",
+                    "description": "Outer diameter in millimetres",
+                    "minimum": 10,
+                    "maximum": 80
+                  },
+                  "positions": {
+                    "type": "number",
+                    "description": "Indexing positions",
+                    "minimum": 3,
+                    "maximum": 32
+                  },
+                  "amplitudeMm": {
+                    "type": "number",
+                    "description": "Tooth amplitude in millimetres",
+                    "minimum": 1.2,
+                    "maximum": 4
+                  },
+                  "heightMm": {
+                    "type": "number",
+                    "description": "Body height in millimetres",
+                    "minimum": 4,
+                    "maximum": 30
+                  }
+                }
+              },
+              "example": {
+                "diameterMm": 16,
+                "positions": 6,
+                "amplitudeMm": 2.2,
+                "heightMm": 8
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product response; check payment receipt and output before marking complete."
+          },
+          "402": {
+            "description": "Payment challenge only",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 challenge"
+              }
+            }
+          },
+          "default": {
+            "description": "Stop and inspect the error; do not automatically repay."
+          }
+        }
+      }
+    },
+    "/v1/products/parametric-sculptural-vessel/run": {
+      "post": {
+        "operationId": "parametric_sculptural_vessel",
+        "summary": "Parametric Sculptural Vessel STL",
+        "description": "Generate a bounded parametric sculptural vessel as a QA-verified STL bundle.",
+        "x-price-usdc": "4.9",
+        "x-network": "eip155:8453",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "diameterMm": {
+                    "type": "number",
+                    "description": "Width in millimetres",
+                    "minimum": 30,
+                    "maximum": 120
+                  },
+                  "heightMm": {
+                    "type": "number",
+                    "description": "Height in millimetres",
+                    "minimum": 50,
+                    "maximum": 180
+                  },
+                  "twistTurns": {
+                    "type": "number",
+                    "description": "Twist turns",
+                    "minimum": 0.5,
+                    "maximum": 2.5
+                  },
+                  "sway": {
+                    "type": "number",
+                    "description": "Relative centre offset",
+                    "minimum": 0,
+                    "maximum": 0.25
+                  }
+                }
+              },
+              "example": {
+                "diameterMm": 56,
+                "heightMm": 95,
+                "twistTurns": 1.1,
+                "sway": 0.12
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product response; check payment receipt and output before marking complete."
+          },
+          "402": {
+            "description": "Payment challenge only",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 challenge"
+              }
+            }
+          },
+          "default": {
+            "description": "Stop and inspect the error; do not automatically repay."
+          }
+        }
+      }
+    },
+    "/v1/products/change-risk-score/run": {
+      "post": {
+        "operationId": "change_risk_score",
+        "summary": "Change Risk Score",
+        "description": "Compare two JSON snapshots and rank material change risk.",
+        "x-price-usdc": "0.012",
+        "x-network": "eip155:8453",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "before",
+                  "after"
+                ],
+                "properties": {
+                  "before": {
+                    "type": "object",
+                    "description": "Prior JSON object"
+                  },
+                  "after": {
+                    "type": "object",
+                    "description": "New JSON object"
+                  }
+                }
+              },
+              "example": {
+                "before": {
+                  "version": 1
+                },
+                "after": {
+                  "version": 2
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product response; check payment receipt and output before marking complete."
+          },
+          "402": {
+            "description": "Payment challenge only",
+            "headers": {
+              "PAYMENT-REQUIRED": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Base64 x402 v2 challenge"
+              }
+            }
+          },
+          "default": {
+            "description": "Stop and inspect the error; do not automatically repay."
+          }
+        }
+      }
+    }
+  }
+}

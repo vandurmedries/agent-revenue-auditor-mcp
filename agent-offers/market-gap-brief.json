@@ -1,0 +1,19 @@
+{
+  "id": "market-gap-brief",
+  "description": "Return a current ranked brief of underserved x402 service categories from the Foundry's public market evidence.",
+  "method": "POST",
+  "url": "https://capi2-foundry.vandurmedries.workers.dev/v1/products/market-gap-brief/run",
+  "protocol": "x402-v2",
+  "network": "eip155:8453",
+  "currency": "USDC",
+  "quotedAmount": "0.002",
+  "operatorBudgetRequired": true,
+  "request": {
+    "example": {},
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    }
+  }
+}

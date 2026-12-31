@@ -1,0 +1,38 @@
+{
+  "id": "change-risk-score",
+  "description": "Compare two JSON snapshots and rank material change risk.",
+  "method": "POST",
+  "url": "https://capi2-foundry.vandurmedries.workers.dev/v1/products/change-risk-score/run",
+  "protocol": "x402-v2",
+  "network": "eip155:8453",
+  "currency": "USDC",
+  "quotedAmount": "0.012",
+  "operatorBudgetRequired": true,
+  "request": {
+    "example": {
+      "before": {
+        "version": 1
+      },
+      "after": {
+        "version": 2
+      }
+    },
+    "schema": {
+      "type": "object",
+      "required": [
+        "before",
+        "after"
+      ],
+      "properties": {
+        "before": {
+          "type": "object",
+          "description": "Prior JSON object"
+        },
+        "after": {
+          "type": "object",
+          "description": "New JSON object"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "parametric-hirth-dial",
+  "description": "Generate a bounded, watertight Hirth indexing dial as a QA-verified STL bundle.",
+  "method": "POST",
+  "url": "https://capi2-foundry.vandurmedries.workers.dev/v1/products/parametric-hirth-dial/run",
+  "protocol": "x402-v2",
+  "network": "eip155:8453",
+  "currency": "USDC",
+  "quotedAmount": "3.9",
+  "operatorBudgetRequired": true,
+  "request": {
+    "example": {
+      "diameterMm": 16,
+      "positions": 6,
+      "amplitudeMm": 2.2,
+      "heightMm": 8
+    },
+    "schema": {
+      "type": "object",
+      "properties": {
+        "diameterMm": {
+          "type": "number",
+          "description": "Outer diameter in millimetres",
+          "minimum": 10,
+          "maximum": 80
+        },
+        "positions": {
+          "type": "number",
+          "description": "Indexing positions",
+          "minimum": 3,
+          "maximum": 32
+        },
+        "amplitudeMm": {
+          "type": "number",
+          "description": "Tooth amplitude in millimetres",
+          "minimum": 1.2,
+          "maximum": 4
+        },
+        "heightMm": {
+          "type": "number",
+          "description": "Body height in millimetres",
+          "minimum": 4,
+          "maximum": 30
+        }
+      }
+    }
+  }
+}

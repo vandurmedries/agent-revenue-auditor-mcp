@@ -1,0 +1,38 @@
+{
+  "id": "api-contract-audit",
+  "description": "Audit and validate an OpenAPI 3 contract, score API integration readiness, and return prioritized verification fixes.",
+  "method": "POST",
+  "url": "https://capi2-foundry.vandurmedries.workers.dev/v1/products/api-contract-audit/run",
+  "protocol": "x402-v2",
+  "network": "eip155:8453",
+  "currency": "USDC",
+  "quotedAmount": "0.013",
+  "operatorBudgetRequired": true,
+  "request": {
+    "example": {
+      "openapi": {
+        "openapi": "3.1.0",
+        "paths": {
+          "/health": {
+            "get": {
+              "summary": "Health check",
+              "operationId": "getHealth"
+            }
+          }
+        }
+      }
+    },
+    "schema": {
+      "type": "object",
+      "required": [
+        "openapi"
+      ],
+      "properties": {
+        "openapi": {
+          "type": "object",
+          "description": "Parsed OpenAPI JSON object; no URL fetching"
+        }
+      }
+    }
+  }
+}

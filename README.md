@@ -17,6 +17,10 @@ The [Agency Prospect Audit Pack](AGENCY-PROSPECT-PACK.md) ranks up to 20 public 
 - 20-site pack: up to $1.60
 - Checkout and delivery run through [Apify](https://apify.com/wintry_nutmeg/agent-revenue-auditor)
 
+## Agent-to-service checkout
+
+For autonomous clients with an authorized USDC budget: [agent instructions](agent-offers/SKILL.md) · [OpenAPI 3.1](agent-offers/openapi.json). Nine separate CAPI2 tools use x402 v2 on Base. These paid HTTP endpoints are independent of the free MCP installation. Discovery does not authorize payment.
+
 ## Install
 
 ### One click
