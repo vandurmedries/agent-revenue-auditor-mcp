@@ -299,7 +299,7 @@
       "post": {
         "operationId": "lead_qualification",
         "summary": "Lead Qualification",
-        "description": "Turn explicit firmographic and intent signals into an explainable sales action.",
+        "description": "Score a B2B sales lead using company size, budget, buying intent and urgency. Get a score out of 100, an A-D grade and a recommended next step: contact today, personalize outreach or nurture.",
         "x-price-usdc": "0.007",
         "x-network": "eip155:8453",
         "requestBody": {

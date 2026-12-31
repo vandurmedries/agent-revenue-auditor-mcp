@@ -1,6 +1,6 @@
 {
   "id": "lead-qualification",
-  "description": "Turn explicit firmographic and intent signals into an explainable sales action.",
+  "description": "Score a B2B sales lead using company size, budget, buying intent and urgency. Get a score out of 100, an A-D grade and a recommended next step: contact today, personalize outreach or nurture.",
   "method": "POST",
   "url": "https://capi2-foundry.vandurmedries.workers.dev/v1/products/lead-qualification/run",
   "protocol": "x402-v2",
